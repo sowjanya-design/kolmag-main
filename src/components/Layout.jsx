@@ -117,7 +117,7 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Hire</h4>
+            <h2 className="foot-h">Hire</h2>
             <ul>
               <li><Link to="/employers">Request talent</Link></li>
               <li><Link to="/staffing">Staffing services</Link></li>
@@ -126,7 +126,7 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Candidates</h4>
+            <h2 className="foot-h">Candidates</h2>
             <ul>
               <li><Link to="/jobs">Explore jobs</Link></li>
               <li><Link to="/submit-resume">Submit resume</Link></li>
@@ -135,7 +135,7 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Expertise</h4>
+            <h2 className="foot-h">Expertise</h2>
             <ul>
               <li><Link to="/expertise/sap/fico">SAP FICO</Link></li>
               <li><Link to="/expertise/sap/btp">SAP BTP & CAP</Link></li>
@@ -144,7 +144,7 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Company</h4>
+            <h2 className="foot-h">Company</h2>
             <ul>
               <li><Link to="/about">About</Link></li>
               <li><Link to="/services">Technology services</Link></li>

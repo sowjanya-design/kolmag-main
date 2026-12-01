@@ -21,10 +21,11 @@ export default function ServiceDetail() {
         </div>
       </PageHero>
       <section className="section">
+        <h2 className="sr-only">Overview</h2>
         <div className="container grid grid-2">
           <div className="card reveal"><div className="ic"><Icon name={s.icon} /></div><h3>What we offer</h3><CheckList items={s.offerings} /></div>
           <div className="card card-feature reveal"><h3>How we work</h3>
-            <ol className="process mt-1" style={{ gridTemplateColumns: '1fr' }}>{s.approach.map((a) => <li key={a}><p style={{ color: '#c7d2e1' }}>{a}</p></li>)}</ol>
+            <ol className="process mt-1" style={{ gridTemplateColumns: '1fr' }}>{s.approach.map((a) => <li key={a}><p>{a}</p></li>)}</ol>
           </div>
         </div>
         <div className="container mt-2">

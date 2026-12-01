@@ -14,7 +14,7 @@ export const staticRoutes = {
     priority: 1.0,
   },
   '/staffing': { title: 'IT Staffing & Vendor Recruitment Support' + S, description: 'Permanent hiring, vendor recruitment support and technical screening for SAP and IT roles, with documented scorecards on every profile.', priority: 0.9 },
-  '/expertise/sap': { title: 'SAP Staffing & Recruitment — Technical and Functional' + S, description: 'Recruitment for SAP BTP, CAP, ABAP/RAP, Fiori, FICO, MM, SD and more. Screened SAP consultants and developers for vendors and employers.', priority: 0.9 },
+  '/expertise/sap': { title: 'SAP Staffing & Recruitment' + S, description: 'Recruitment for SAP BTP, CAP, ABAP/RAP, Fiori, FICO, MM, SD and more. Screened SAP consultants and developers for vendors and employers.', priority: 0.9 },
   '/employers': { title: 'Hire Screened IT & SAP Talent' + S, description: 'Share a hiring requirement and receive a screened shortlist with technical scorecards. Permanent and vendor-managed roles.', priority: 0.8 },
   '/vendors': { title: 'Partner With Us — Vendor Recruitment Support' + S, description: 'Recruitment vendors: share approved requirements and receive duplicate-checked, screened candidate submissions.', priority: 0.8 },
   '/jobs': { title: 'IT & SAP Jobs' + S, description: 'Explore approved SAP and IT job openings shared by our vendor and employer partners, and apply in a few minutes.', priority: 0.9 },
@@ -32,10 +32,10 @@ export const staticRoutes = {
 export function allRoutes() {
   const routes = Object.entries(staticRoutes).map(([path, meta]) => ({ path, ...meta }));
   for (const m of sapModules) {
-    routes.push({ path: `/expertise/sap/${m.slug}`, title: `${m.name} Consultant Hiring & Recruitment${S}`, description: `Recruit screened ${m.name} professionals (${m.area.toLowerCase()}). ${m.intro}`, priority: m.phase === 'launch' ? 0.8 : 0.6 });
+    routes.push({ path: `/expertise/sap/${m.slug}`, title: `${m.name} Consultant Hiring & Recruitment${S}`, description: `Recruit screened ${m.name} professionals for ${m.area.toLowerCase()}. Roles, skills and how we screen ${m.code} candidates.`, priority: m.phase === 'launch' ? 0.8 : 0.6 });
   }
   for (const c of itCategories) {
-    routes.push({ path: `/expertise/${c.slug}`, title: `${c.title} Recruitment${S}`, description: `${c.intro} Screened candidates for vendors and employers: ${c.skills.slice(0, 5).join(', ')}.`, priority: 0.7 });
+    routes.push({ path: `/expertise/${c.slug}`, title: `${c.title} Recruitment${S}`, description: `${c.intro} Screened candidates for recruitment vendors and employers.`, priority: 0.7 });
   }
   for (const s of techServices) {
     routes.push({ path: `/services/${s.slug}`, title: `${s.title} Services${S}`, description: s.summary, priority: 0.5 });

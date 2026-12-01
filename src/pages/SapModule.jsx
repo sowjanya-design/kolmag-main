@@ -30,6 +30,7 @@ export default function SapModule() {
       </PageHero>
 
       <section className="section">
+        <h2 className="sr-only">Overview</h2>
         <div className="container grid grid-3">
           <div className="card reveal">
             <div className="ic"><Icon name="briefcase" /></div>

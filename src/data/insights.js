@@ -25,7 +25,7 @@ export const articles = [
   },
   {
     slug: 'vendor-submission-process',
-    title: 'How vendor submissions work — and how to avoid duplicates',
+    title: 'How vendor submissions work without duplicates',
     description: 'A practical walkthrough of the vendor recruitment submission process, from approved requirement to joining.',
     category: 'Vendor recruitment',
     date: '2026-12-01',

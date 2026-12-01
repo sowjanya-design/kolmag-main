@@ -27,7 +27,8 @@ export default function ItExpertise() {
 
       <section className="section">
         <div className="container">
-          <div className="mb-2"><Chips items={c.skills} /></div>
+          <h2 className="sr-only">Overview</h2>
+        <div className="mb-2"><Chips items={c.skills} /></div>
           <div className="grid grid-2">
             <div className="card reveal">
               <div className="ic"><Icon name={categoryIcon[c.slug]} /></div>

@@ -63,12 +63,12 @@ export default function SapExpertise() {
               </Link>
             ))}
           </div>
-          <h3 className="mt-3">Expansion modules</h3>
+          <h2 className="mt-3" style={{ fontSize: "1.2rem" }}>Expansion modules</h2>
           <div className="grid grid-4 mt-1">
             {expansion.map((m) => (
               <Link to={`/expertise/sap/${m.slug}`} className="card reveal" key={m.slug}>
                 <span className="badge">{m.code}</span>
-                <h4 className="mt-1 mb-0">{m.name}</h4>
+                <h3 className="mt-1 mb-0" style={{ fontSize: "1rem" }}>{m.name}</h3>
                 <p className="small">{m.area}</p>
               </Link>
             ))}

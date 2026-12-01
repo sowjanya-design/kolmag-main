@@ -64,7 +64,7 @@ export default function SmartForm({ name, hidden = {}, title, intro, compact = f
       <div className={compact ? '' : 'form-card'}>
         <div className="form-success" role="status" aria-live="polite">
           <div className="ic"><Icon name="check" /></div>
-          <h3>Received</h3>
+          <h2 className="form-title">Received</h2>
           <p className="muted">{def.success}</p>
           <button className="btn btn-secondary btn-sm mt-1" onClick={() => { setState('idle'); setFiles({}); }}>Send another</button>
         </div>
@@ -76,7 +76,7 @@ export default function SmartForm({ name, hidden = {}, title, intro, compact = f
 
   return (
     <div className={compact ? '' : 'form-card'}>
-      {(title ?? def.title) && <h3>{title ?? def.title}</h3>}
+      {(title ?? def.title) && <h2 className="form-title">{title ?? def.title}</h2>}
       {(intro ?? def.intro) && <p>{intro ?? def.intro}</p>}
       <form ref={formRef} name={name} method="POST" encType="multipart/form-data" noValidate onSubmit={onSubmit}>
         <input type="hidden" name="form-name" value={name} />
