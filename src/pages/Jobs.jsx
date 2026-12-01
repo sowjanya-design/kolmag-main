@@ -5,6 +5,7 @@ import JobCard, { NoJobs } from '../components/JobCard.jsx';
 import { PageHero } from '../components/ui.jsx';
 import { openJobs } from '../data/jobs.js';
 import { itCategories } from '../data/expertise.js';
+import { site } from '../data/site.js';
 
 const PAGE = 10;
 const categories = [{ value: 'sap', label: 'SAP' }, ...itCategories.map((c) => ({ value: c.slug, label: c.title }))];
@@ -69,6 +70,7 @@ export default function Jobs() {
             <hr style={{ border: 0, borderTop: '1px solid var(--line)', margin: '1.2rem 0' }} />
             <p className="small muted">Not seeing the right role?</p>
             <Link to="/submit-resume" className="btn btn-secondary btn-sm btn-block">Join the talent pool</Link>
+            <p className="small muted mt-1 mb-0">Questions? <a href={`mailto:${site.careersEmail}`}>{site.careersEmail}</a></p>
           </aside>
 
           <div>

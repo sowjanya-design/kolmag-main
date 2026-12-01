@@ -3,6 +3,7 @@ import SmartForm from '../components/SmartForm.jsx';
 import { PageHero, SectionHead, Chips, Notice } from '../components/ui.jsx';
 import Icon from '../components/Icon.jsx';
 import { trainingTracks, trainingFormat } from '../data/training.js';
+import { site } from '../data/site.js';
 
 export default function Training() {
   return (
@@ -34,7 +35,7 @@ export default function Training() {
             {trainingFormat.map((f) => <div className="card reveal" key={f.title}><h3>{f.title}</h3><p>{f.text}</p></div>)}
           </div>
           <div className="mt-2">
-            <Notice><p><strong>No placement guarantee.</strong> Training and internships are educational. They do not guarantee employment, placement or stipends, and enrolling does not count as a job application. Job applications are made separately through our <a href="/jobs">jobs board</a>.</p></Notice>
+            <Notice><p><strong>No placement guarantee.</strong> Training and internships are educational. They do not guarantee employment, placement or stipends, and enrolling does not count as a job application. Job applications are made separately through our <a href="/jobs">jobs board</a> or by email to <a href={`mailto:${site.careersEmail}`}>{site.careersEmail}</a>.</p></Notice>
           </div>
         </div>
       </section>

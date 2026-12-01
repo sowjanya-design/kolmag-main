@@ -37,7 +37,8 @@ export default function Contact() {
             <div className="card">
               <h3>Contact details</h3>
               <ul className="check-list" style={{ listStyle: 'none' }}>
-                <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+                <li>General: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+                <li>Jobs & resumes: <a href={`mailto:${site.careersEmail}`}>{site.careersEmail}</a></li>
                 {site.phone && <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>}
                 <li>{address}</li>
               </ul>

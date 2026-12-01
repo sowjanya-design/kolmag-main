@@ -112,6 +112,7 @@ function Footer() {
             <p>{site.tagline} SAP is our flagship recruitment category.</p>
             <ul className="footer-contact">
               <li><Icon name="mail" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li><Icon name="briefcase" /><span>Careers: <a href={`mailto:${site.careersEmail}`}>{site.careersEmail}</a></span></li>
               {site.phone && <li><Icon name="phone" /><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>}
               <li><Icon name="pin" /><span>{address}</span></li>
             </ul>

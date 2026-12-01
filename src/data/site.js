@@ -5,7 +5,7 @@ export const site = {
   legalName: 'Kolmag Cyber Technologies',
   url: 'https://kolmagtech.com',
   email: 'contact@kolmagtech.com',
-  careersEmail: 'contact@kolmagtech.com',
+  careersEmail: 'career@kolmagtech.com', // jobs, resumes, applications and internal hiring
   phone: '+91 63096 49554',
   phoneHref: '+916309649554',
   city: 'Hyderabad',

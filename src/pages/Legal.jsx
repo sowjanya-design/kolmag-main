@@ -29,7 +29,7 @@ export function Privacy() {
             <li>We use your details to assess your fit for approved requirements and to contact you about them.</li>
             <li>We share your profile with a hiring company or vendor <strong>only with your permission</strong>, and we record who received it.</li>
             <li>If you give optional consent, we keep your profile for future opportunities for up to 12 months. Otherwise we keep it only as long as needed for the role you applied to.</li>
-            <li>You can ask us to access, correct or delete your data at any time by emailing us.</li>
+            <li>You can ask us to access, correct or delete your candidate data at any time by emailing <a href={`mailto:${site.careersEmail}`}>{site.careersEmail}</a>.</li>
           </ul>
 
           <h2>How we protect data</h2>

@@ -5,6 +5,7 @@ import SmartForm from '../components/SmartForm.jsx';
 import { PageHero, Chips, Notice } from '../components/ui.jsx';
 import { expLabel } from '../lib/format.js';
 import { findJob, isOpen } from '../data/jobs.js';
+import { site } from '../data/site.js';
 import { jobPostingLd } from '../lib/jobLd.js';
 import NotFound from './NotFound.jsx';
 
@@ -38,7 +39,7 @@ export default function JobDetail() {
             <ul>{j.qualifications.map((r) => <li key={r}>{r}</li>)}</ul>
             {j.eligibility?.length > 0 && (<><h2>Eligibility questions</h2><p>Please answer these in your application:</p><ol>{j.eligibility.map((r) => <li key={r}>{r}</li>)}</ol></>)}
             <div className="mt-2">
-              <Notice info><p>Kolmag is the recruiter for this role, not the employer. We screen applications and submit profiles to the hiring company only with your permission.</p></Notice>
+              <Notice info><p>Kolmag is the recruiter for this role, not the employer. We screen applications and submit profiles to the hiring company only with your permission. Questions: <a href={`mailto:${site.careersEmail}`}>{site.careersEmail}</a>.</p></Notice>
             </div>
           </article>
           <div className="sticky-card">

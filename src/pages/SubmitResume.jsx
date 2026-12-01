@@ -2,6 +2,7 @@ import Seo from '../components/Seo.jsx';
 import SmartForm from '../components/SmartForm.jsx';
 import { PageHero, CheckList } from '../components/ui.jsx';
 import { Link } from 'react-router-dom';
+import { site } from '../data/site.js';
 
 export default function SubmitResume() {
   return (
@@ -23,6 +24,7 @@ export default function SubmitResume() {
             <div className="card" style={{ background: 'var(--bg-tint)' }}>
               <h3>Your choices</h3>
               <p>You can ask us to update or delete your details at any time. Optional consent to keep your profile for future roles lasts up to 12 months. See the <Link to="/privacy#candidates">candidate privacy notice</Link>.</p>
+              <p className="mb-0">Questions about an application? Email <a href={`mailto:${site.careersEmail}`}>{site.careersEmail}</a>.</p>
             </div>
           </div>
           <SmartForm name="resume" />

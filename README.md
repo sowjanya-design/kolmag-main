@@ -36,7 +36,7 @@ npm run lint
 ## Forms
 Six forms (employer, vendor, job application, resume, training, general contact) with validation, file type/size checks (PDF/Word ≤ 5 MB), consent checkboxes and a honeypot.
 
-- **Netlify (default):** the build writes static copies of every form into `dist/index.html`, so Netlify Forms detects them. In Netlify → *Forms*, enable form detection and add email notifications. Submissions and resumes are stored privately in Netlify.
+- **Netlify (default):** the build writes static copies of every form into `dist/index.html`, so Netlify Forms detects them. In Netlify → *Forms*, enable form detection and add email notifications: send **application** and **resume** to `career@kolmagtech.com`, and **employer**, **vendor**, **training** and **contact** to `contact@kolmagtech.com`. Submissions and resumes are stored privately in Netlify.
 - **Other backend:** set `VITE_FORM_ENDPOINT` (e.g. Formspree or your own API) and forms POST multipart data there with a `form-name` field.
 
 ## SEO
