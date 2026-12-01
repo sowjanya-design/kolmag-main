@@ -11,6 +11,9 @@ import { techServices } from '../data/services.js';
 import { articles } from '../data/insights.js';
 import { openJobs } from '../data/jobs.js';
 import { site } from '../data/site.js';
+import HeroVisual from '../components/HeroVisual.jsx';
+
+const skillsBand = ['SAP BTP', 'CAP', 'ABAP on S/4HANA', 'RAP', 'Fiori / SAPUI5', 'Integration Suite', 'FICO', 'MM', 'SD', 'EWM', 'SuccessFactors', 'Java', '.NET', 'Python', 'React', 'Node.js', 'AWS', 'Azure', 'Kubernetes', 'DevOps', 'SOC / SIEM', 'Data engineering', 'QA automation'];
 
 const orgLd = {
   '@context': 'https://schema.org',
@@ -36,7 +39,7 @@ export default function Home() {
       <Seo jsonLd={[orgLd, { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }]} />
 
       {/* Hero */}
-      <section className="hero">
+      <section className="hero hero-home">
         <div className="container hero-grid">
           <div>
             <div className="eyebrow">IT & SAP staffing · Hyderabad</div>
@@ -46,24 +49,38 @@ export default function Home() {
               role-specific technical screen — and comes with a written scorecard.
             </p>
             <div className="btn-row">
-              <Link to="/employers" className="btn btn-primary">Hire talent <Icon name="arrow" /></Link>
-              <Link to="/jobs" className="btn btn-ghost-light">Explore jobs</Link>
-              <Link to="/vendors" className="btn btn-ghost-light">Partner with us</Link>
-            </div>
-            <div className="hero-tags" aria-label="Recruitment focus">
-              {['SAP BTP & CAP', 'ABAP / RAP', 'FICO', 'MM', 'SD', 'Java', 'React', 'DevOps', 'SOC'].map((t) => <span key={t}>{t}</span>)}
+              <Link to="/employers" className="btn btn-primary btn-lg">Hire talent <Icon name="arrow" /></Link>
+              <Link to="/jobs" className="btn btn-ghost-light btn-lg">Explore jobs</Link>
+              <Link to="/vendors" className="btn btn-ghost-light btn-lg">Partner with us</Link>
             </div>
           </div>
-          <div className="hero-paths">
+          <HeroVisual />
+        </div>
+        <div className="marquee" aria-label="Skills we recruit for">
+          <div className="marquee-track">
+            {[0, 1].map((k) => (
+              <div className="marquee-group" key={k} aria-hidden={k === 1}>
+                {skillsBand.map((t) => <span key={t}>{t}</span>)}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Audience paths */}
+      <section className="paths-wrap">
+        <div className="container">
+          <div className="paths">
             {[
               { to: '/employers', icon: 'briefcase', t: 'I need to hire', s: 'Share a requirement, get a screened shortlist' },
-              { to: '/vendors', icon: 'handshake', t: 'I am a recruitment vendor', s: 'Get duplicate-checked submissions' },
-              { to: '/jobs', icon: 'search', t: 'I am looking for a job', s: 'Browse approved SAP & IT openings' },
+              { to: '/vendors', icon: 'handshake', t: 'I am a recruitment vendor', s: 'Duplicate-checked submissions' },
+              { to: '/jobs', icon: 'search', t: 'I am looking for a job', s: 'Approved SAP & IT openings' },
               { to: '/training', icon: 'grad', t: 'I want to build skills', s: 'Project-based training academy' },
             ].map((p) => (
-              <Link key={p.to} to={p.to} className="path-card">
+              <Link key={p.to} to={p.to} className="path">
                 <span className="ic"><Icon name={p.icon} /></span>
-                <span><strong>{p.t}</strong><span>{p.s}</span></span>
+                <strong>{p.t}</strong>
+                <span>{p.s}</span>
                 <Icon name="arrow" className="go" />
               </Link>
             ))}
@@ -177,7 +194,7 @@ export default function Home() {
           <SectionHead eyebrow="How it works" title="From requirement to joining" center>
             One accountable process for vendors, employers and candidates.
           </SectionHead>
-          <ol className="process reveal">
+          <ol className="process timeline reveal">
             {operatingModel.map((s) => <li key={s.step}><strong>{s.step}</strong><p>{s.text}</p></li>)}
           </ol>
         </div>
