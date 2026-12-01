@@ -1,0 +1,68 @@
+// Original articles. Have a recruiter / SAP practitioner review each one before launch
+// and set `reviewedBy` to their name and role (shown on the page for credibility).
+export const articles = [
+  {
+    slug: 'sap-fico-vs-mm-hiring',
+    title: 'SAP FICO vs MM: what changes when you hire for each',
+    description: 'How the skills, interview questions and red flags differ between SAP FICO and SAP MM consultant hiring.',
+    category: 'SAP hiring',
+    date: '2026-12-01',
+    author: 'Kolmag Recruitment Team',
+    reviewedBy: '',
+    readMinutes: 5,
+    body: [
+      { h: 'Short answer' },
+      { p: 'FICO consultants are hired for finance-process judgement: how postings flow into the ledger and how controlling reports profitability. MM consultants are hired for procurement and inventory logic: how materials are bought, received, stored and valued. The two overlap at integration points, and that overlap is where interviews should go deepest.' },
+      { h: 'What to test in a FICO candidate' },
+      { ul: ['Posting logic: can they explain what hits the ledger at goods receipt and at invoice receipt?', 'Close experience: have they run a month-end close, and what broke?', 'S/4HANA awareness: universal journal, business partner and what changed from ECC.', 'Controlling depth for CO-heavy roles: product costing, CO-PA, settlement.'] },
+      { h: 'What to test in an MM candidate' },
+      { ul: ['Procure-to-pay end to end, including release strategies.', 'Movement types and their accounting impact (this is the FICO integration point).', 'Valuation: moving average vs standard price, split valuation.', 'Output determination and common support issues.'] },
+      { h: 'Shared red flags' },
+      { p: 'Candidates who list every module but cannot walk through one real scenario in detail; project lists with no clear personal responsibility; and support-only experience presented as implementation. A short scenario question exposes all three faster than a long CV review.' },
+      { h: 'How we screen' },
+      { p: 'Our technical screen for both modules weights core module expertise (35%), a practical scenario or configuration question (30%), project experience and communication (20%) and availability and role requirements (15%). Weights are adjusted per requirement and every decision has a human reviewer.' },
+    ],
+  },
+  {
+    slug: 'vendor-submission-process',
+    title: 'How vendor submissions work — and how to avoid duplicates',
+    description: 'A practical walkthrough of the vendor recruitment submission process, from approved requirement to joining.',
+    category: 'Vendor recruitment',
+    date: '2026-12-01',
+    author: 'Kolmag Recruitment Team',
+    reviewedBy: '',
+    readMinutes: 4,
+    body: [
+      { h: 'Short answer' },
+      { p: 'A vendor shares an approved requirement, recruiters source and screen candidates, and qualified profiles are submitted against one master requirement ID. Duplicate submissions are prevented by checking every candidate against that ID before anything is sent.' },
+      { h: 'The steps' },
+      { ol: ['Requirement intake: job description, number of openings, budget range, location, notice-period limits and deadline.', 'Publication approval: the vendor confirms what may be published publicly; confidential client names are never shown.', 'Sourcing: applications from the public role plus matches from the screened talent pool.', 'HR screening: availability, notice period, location and expectations.', 'Technical screening: role-specific questions with a written scorecard.', 'Submission: the profile, scorecard and notes go to the vendor with the candidate\'s authorisation.', 'Interview and feedback: schedules and outcomes are recorded against the requirement.', 'Offer, joining and the agreed guarantee period.'] },
+      { h: 'Why duplicates happen' },
+      { p: 'The same candidate applies through several channels, or two recruiters submit them to the same requirement. The fix is procedural: one requirement ID, a candidate record with source history, and a check before every submission.' },
+      { h: 'What vendors should expect from us' },
+      { ul: ['No submission without candidate consent.', 'A scorecard with every profile.', 'Status updates through to joining.', 'Confidential requirement details kept private.'] },
+    ],
+  },
+  {
+    slug: 'notice-period-management',
+    title: 'Managing notice periods in IT hiring in India',
+    description: 'Why 60–90 day notice periods derail offers, and practical steps recruiters and employers can take.',
+    category: 'Hiring practice',
+    date: '2026-12-01',
+    author: 'Kolmag Recruitment Team',
+    reviewedBy: '',
+    readMinutes: 4,
+    body: [
+      { h: 'Short answer' },
+      { p: 'Long notice periods increase the chance a selected candidate accepts a counter-offer or another offer before joining. Confirm the real notice period early, stay in contact through it, and agree on buyout or early-release options before the offer, not after.' },
+      { h: 'Confirm it early' },
+      { p: 'Ask for the contractual notice period, whether it is negotiable, and whether the candidate is already serving it. Record the answer during HR screening, not at offer stage.' },
+      { h: 'During the notice period' },
+      { ul: ['Agree a regular check-in rhythm with the candidate.', 'Share onboarding information early so the new role feels real.', 'Ask directly about counter-offers; candidates usually answer honestly when asked.'] },
+      { h: 'For employers and vendors' },
+      { p: 'Be explicit about the maximum notice period a requirement can accept. A role that needs someone in 15 days should say so on day one; it changes who is worth screening.' },
+    ],
+  },
+];
+
+export const findArticle = (slug) => articles.find((a) => a.slug === slug);

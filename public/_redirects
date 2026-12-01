@@ -1,1 +1,25 @@
-/*    /index.html   200
+# Old static site URLs → new pages (301 keeps search rankings and backlinks)
+/index.html                 /                          301
+/services.html              /services                  301
+/technologies.html          /expertise/sap             301
+/solutions.html             /staffing                  301
+/careers.html               /careers                   301
+/training.html              /training                  301
+/about.html                 /about                     301
+/contact.html               /contact                   301
+/insights.html              /insights                  301
+/cybersecurity.html         /services/cybersecurity    301
+/software-development.html  /services/software-development 301
+/cloud-devops.html          /services/cloud-devops     301
+
+# Previous React build routes
+/solutions                  /staffing                  301
+/training-internships       /training                  301
+/our-work                   /                          301
+/careers/jobsearch          /jobs                      301
+
+# Canonical host
+https://www.kolmagtech.com/*  https://kolmagtech.com/:splat  301!
+
+# Client-side routes without a prerendered page (e.g. unknown URLs) → app shell with 404 status
+/*                          /404.html                  404
