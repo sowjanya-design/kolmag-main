@@ -41,7 +41,20 @@ export default function Training() {
       </section>
 
       <section className="section" id="enquire">
-        <div className="container container-narrow">
+        <div className="container split">
+          <div>
+            <SectionHead eyebrow="Questions" title="Before you enquire" />
+            <div className="faq">
+              {[
+                ['Do I need prior experience?', 'No for the foundation tracks — they start from the basics. Some familiarity with programming helps for full-stack and backend tracks.'],
+                ['Is a job guaranteed after training?', 'No. Training is educational. You can apply to genuine openings on our jobs board like any other candidate.'],
+                ['Will I get a certificate?', 'You receive a Kolmag completion certificate and, more importantly, a portfolio project you can demonstrate. It is not an official SAP or vendor certification.'],
+                ['How do I find batch dates and fees?', 'Send the enquiry form. The academy team replies with current batch dates, format and fees for your track.'],
+              ].map(([q, a], i) => (
+                <details key={q} open={i === 0}><summary>{q}<Icon name="down" /></summary><p>{a}</p></details>
+              ))}
+            </div>
+          </div>
           <SmartForm name="training" />
         </div>
       </section>

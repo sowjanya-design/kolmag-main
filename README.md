@@ -33,11 +33,15 @@ npm run lint
 3. Deploy. The job gets its own page `/jobs/<slug>`, JobPosting structured data, a sitemap entry and an apply form.
 4. To close: set `status: 'closed'` — applications stop and the structured data is removed.
 
-## Forms
+## Forms → email
 Six forms (employer, vendor, job application, resume, training, general contact) with validation, file type/size checks (PDF/Word ≤ 5 MB), consent checkboxes and a honeypot.
 
-- **Netlify (default):** the build writes static copies of every form into `dist/index.html`, so Netlify Forms detects them. In Netlify → *Forms*, enable form detection and add email notifications: send **application** and **resume** to `career@kolmagtech.com`, and **employer**, **vendor**, **training** and **contact** to `contact@kolmagtech.com`. Submissions and resumes are stored privately in Netlify.
-- **Other backend:** set `VITE_FORM_ENDPOINT` (e.g. Formspree or your own API) and forms POST multipart data there with a `form-name` field.
+Every submission is **emailed to `career@kolmagtech.com`** through [FormSubmit](https://formsubmit.co) (free, no server needed). Resumes and JDs arrive as attachments, field names are shown as readable labels, the subject line names the form and person, and **Reply** goes straight to the submitter.
+
+- **One-time activation (required):** after the site is live, submit any form once. FormSubmit emails an *Activate Form* link to career@kolmagtech.com, so click it. Until then, submissions are held and visitors see an error.
+- **Change a recipient:** edit `formRecipients` in `src/data/site.js` (e.g. send employer forms to contact@). Each new address needs its own one-time activation.
+- **Local dev:** forms log to the console instead of sending. Run with `VITE_SEND_IN_DEV=1 npm run dev` to send for real.
+- **Own backend instead:** set `VITE_FORM_ENDPOINT`, and forms POST multipart data there with a `form-name` field.
 
 ## SEO
 - Every route is pre-rendered to its own HTML file with title, description, canonical, Open Graph and JSON-LD (Organization, BreadcrumbList, FAQ, Article, JobPosting on vacancy pages only).
@@ -51,6 +55,7 @@ Six forms (employer, vendor, job application, resume, training, general contact)
 - [ ] Legal review of `/privacy` and `/terms` (incl. DPDP Act 2023).
 - [ ] Confirm which staffing models are offered (contract/C2H and volume hiring are marked "By agreement").
 - [ ] Add genuine, approved jobs (the site currently shows an honest "no open roles" state).
+- [ ] Activate FormSubmit for career@kolmagtech.com (submit one test form after launch, click the email link).
 - [ ] Connect GA4, Search Console and Bing Webmaster Tools; submit the sitemap. Don't send form data to analytics.
 - [ ] Inventory existing backlinks and confirm the redirect map in `public/_redirects`.
 - [ ] Confirm the logo usage and the generated `og-image.png`.

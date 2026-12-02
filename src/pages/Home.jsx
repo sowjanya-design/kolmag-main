@@ -15,6 +15,15 @@ import HeroVisual from '../components/HeroVisual.jsx';
 
 const skillsBand = ['SAP BTP', 'CAP', 'ABAP on S/4HANA', 'RAP', 'Fiori / SAPUI5', 'Integration Suite', 'FICO', 'MM', 'SD', 'EWM', 'SuccessFactors', 'Java', '.NET', 'Python', 'React', 'Node.js', 'AWS', 'Azure', 'Kubernetes', 'DevOps', 'SOC / SIEM', 'Data engineering', 'QA automation'];
 
+
+const faq = [
+  { q: 'What does Kolmag do?', a: 'Kolmag is an IT and SAP staffing company in Hyderabad. We source and screen candidates for employers and recruitment vendors, and submit only profiles that pass an HR screen and a role-specific technical screen, each with a written scorecard.' },
+  { q: 'How does vendor recruitment support work?', a: 'A vendor shares an approved requirement. We publish it only if the vendor allows, source and screen candidates, check every profile against one master requirement ID to prevent duplicates, and submit with the candidate\'s consent.' },
+  { q: 'Which SAP roles do you recruit for?', a: 'SAP technical roles such as BTP, CAP, ABAP/RAP, Fiori, Integration Suite, Basis and Security, and functional consultants for FICO, MM and SD, expanding to PP, EWM, QM, PM and TM.' },
+  { q: 'Do candidates pay any fee to apply?', a: 'No. Candidates never pay to apply or to be submitted, and we do not ask for identity documents at the application stage.' },
+  { q: 'Is Kolmag the employer for the jobs listed?', a: 'No. Kolmag acts as the recruiter. The hiring company is the vendor or client, shown on the job page where they have approved it.' },
+];
+
 const orgLd = {
   '@context': 'https://schema.org',
   '@type': 'EmploymentAgency',
@@ -36,7 +45,7 @@ export default function Home() {
 
   return (
     <>
-      <Seo jsonLd={[orgLd, { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }]} />
+      <Seo jsonLd={[orgLd, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }, { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }]} />
 
       {/* Hero */}
       <section className="hero hero-home">
@@ -264,6 +273,26 @@ export default function Home() {
                 <p>{a.description}</p>
                 <span className="text-link more">Read · {a.readMinutes} min <Icon name="arrow" /></span>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section">
+        <div className="container split">
+          <div>
+            <SectionHead eyebrow="FAQ" title="Questions we hear most">
+              Straight answers for employers, vendors and candidates.
+            </SectionHead>
+            <div className="btn-row"><Link to="/contact" className="btn btn-secondary">Ask us something else <Icon name="arrow" /></Link></div>
+          </div>
+          <div className="faq">
+            {faq.map((f, i) => (
+              <details key={f.q} open={i === 0}>
+                <summary>{f.q}<Icon name="down" /></summary>
+                <p>{f.a}</p>
+              </details>
             ))}
           </div>
         </div>

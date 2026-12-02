@@ -17,6 +17,7 @@ export default function Employers() {
       <section className="section">
         <div className="container split">
           <div>
+            <h2 className="sr-only">How we work with employers</h2>
             <div className="stack">
               {[
                 { icon: 'target', t: 'A clear brief', s: 'We confirm must-have skills, notice-period limits, location and budget before sourcing starts.' },

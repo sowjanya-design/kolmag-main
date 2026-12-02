@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import { primaryNav, site } from '../data/site.js';
@@ -7,7 +7,7 @@ const YEAR = new Date().getFullYear();
 
 function Brand({ white = false }) {
   return (
-    <Link to="/" className="brand" aria-label="Kolmag home">
+    <Link to="/" className="brand" aria-label="KOLMAG Cyber Technologies — home">
       <img src={white ? '/assets/mark-white.png' : '/assets/mark.png'} alt="" width="30" height="38" />
       <span className="brand-name">KOLMAG<small>CYBER TECHNOLOGIES</small></span>
     </Link>
@@ -28,7 +28,7 @@ function Header() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -37,9 +37,9 @@ function Header() {
   const isActive = (item) => pathname === item.to || (item.children || []).some((c) => pathname.startsWith(c.to)) || (item.to !== '/' && pathname.startsWith(item.to));
 
   return (
-    <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
+    <header className={`site-header${scrolled || open ? ' scrolled' : ' on-dark'}`}>
       <div className="container header-inner">
-        <Brand />
+        <Brand white={!scrolled && !open} />
         <nav className="nav" aria-label="Primary">
           {primaryNav.map((item) => (
             <div className="nav-item" key={item.label}>
@@ -179,14 +179,19 @@ function useScrollAndReveal() {
     window.scrollTo(0, 0);
   }, [pathname, hash]);
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal:not(.in)');
-    if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal').forEach((e) => e.classList.add('in'));
+      return;
+    }
     const io = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
     }), { rootMargin: '0px 0px -8% 0px' });
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
-  }, [pathname]);
+    const scan = () => document.querySelectorAll('.reveal:not(.in):not([data-io])').forEach((e) => { e.dataset.io = '1'; io.observe(e); });
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.getElementById('main'), { childList: true, subtree: true });
+    return () => { io.disconnect(); mo.disconnect(); };
+  }, []);
 }
 
 function useSpotlight() {
@@ -203,6 +208,32 @@ function useSpotlight() {
   }, []);
 }
 
+function ScrollHelpers() {
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const on = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const h = document.documentElement.scrollHeight - innerHeight;
+        setP(h > 0 ? Math.min(1, scrollY / h) : 0);
+      });
+    };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
+  }, []);
+  return (
+    <>
+      <div className="scroll-progress" style={{ transform: `scaleX(${p})` }} aria-hidden="true" />
+      <button className={`to-top${p > 0.15 ? ' show' : ''}`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" tabIndex={p > 0.15 ? 0 : -1}>
+        <Icon name="arrow" style={{ transform: 'rotate(-90deg)' }} />
+      </button>
+    </>
+  );
+}
+
 export default function Layout() {
   useScrollAndReveal();
   useSpotlight();
@@ -210,7 +241,8 @@ export default function Layout() {
     <>
       <a href="#main" className="skip-link">Skip to content</a>
       <Header />
-      <main id="main"><Outlet /></main>
+      <main id="main"><Suspense fallback={<div className="route-loading" role="status"><span className="sr-only">Loading…</span></div>}><Outlet /></Suspense></main>
+      <ScrollHelpers />
       <Footer />
     </>
   );

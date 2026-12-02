@@ -40,3 +40,27 @@ export function NoJobs({ filtered = false, onReset }) {
     </div>
   );
 }
+
+// Shown on expertise pages when no role in that area is published.
+export function OpenRolesPanel({ label }) {
+  return (
+    <div className="orp">
+      <div className="orp-side">
+        <span className="ic"><Icon name="usercheck" /></span>
+        <div>
+          <h3>{label} professional?</h3>
+          <p>No {label} role is published right now. Join the talent pool and a recruiter will call you when an approved requirement matches.</p>
+          <Link to="/submit-resume" className="btn btn-primary btn-sm">Submit your resume <Icon name="arrow" /></Link>
+        </div>
+      </div>
+      <div className="orp-side">
+        <span className="ic"><Icon name="briefcase" /></span>
+        <div>
+          <h3>Hiring {label} talent?</h3>
+          <p>Share the requirement and we will propose a screening plan with realistic timelines for your role.</p>
+          <Link to="/employers" className="btn btn-secondary btn-sm">Share a requirement <Icon name="arrow" /></Link>
+        </div>
+      </div>
+    </div>
+  );
+}

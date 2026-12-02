@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Seo from '../components/Seo.jsx';
 import Icon from '../components/Icon.jsx';
@@ -12,6 +13,7 @@ import NotFound from './NotFound.jsx';
 export default function JobDetail() {
   const { slug } = useParams();
   const j = findJob(slug);
+  const [copied, setCopied] = useState(false);
   if (!j) return <NotFound />;
   const closed = !isOpen(j);
 
@@ -25,6 +27,12 @@ export default function JobDetail() {
           <span><Icon name="file" />{j.employmentType}</span>
           <span><Icon name="calendar" />Posted {new Date(j.datePosted).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
           {j.validThrough && <span><Icon name="clock" />Apply by {new Date(j.validThrough).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}</span>}
+        </div>
+        <div className="btn-row">
+          {!closed && <a href="#apply" className="btn btn-primary">Apply now <Icon name="arrow" /></a>}
+          <button type="button" className="btn btn-ghost-light" onClick={async () => {
+            try { await navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked */ }
+          }}>{copied ? 'Link copied' : 'Copy job link'}</button>
         </div>
       </PageHero>
 
@@ -42,7 +50,7 @@ export default function JobDetail() {
               <Notice info><p>Kolmag is the recruiter for this role, not the employer. We screen applications and submit profiles to the hiring company only with your permission. Questions: <a href={`mailto:${site.careersEmail}`}>{site.careersEmail}</a>.</p></Notice>
             </div>
           </article>
-          <div className="sticky-card">
+          <div className="sticky-card" id="apply">
             {closed ? (
               <div className="form-card">
                 <h3>This role is closed</h3>
@@ -55,6 +63,12 @@ export default function JobDetail() {
           </div>
         </div>
       </section>
+      {!closed && (
+        <div className="apply-bar">
+          <div><strong>{j.title}</strong><span>{j.location} · {expLabel(j)}</span></div>
+          <a href="#apply" className="btn btn-primary btn-sm">Apply</a>
+        </div>
+      )}
     </>
   );
 }

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import { forms } from '../data/forms.js';
-import { submitForm } from '../lib/submit.js';
+import { submitForm, recipientFor } from '../lib/submit.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^[+()\-\s\d]{8,20}$/;
@@ -36,7 +36,7 @@ export default function SmartForm({ name, hidden = {}, title, intro, compact = f
   const onSubmit = async (e) => {
     e.preventDefault();
     const fd = new FormData(formRef.current);
-    if (fd.get('bot-field')) return; // honeypot
+    if (fd.get('_honey')) return; // honeypot (bots fill hidden fields)
     const errs = {};
     for (const f of def.fields) {
       const msg = validate(f, f.type === 'consent' ? fd.get(f.name) : fd.get(f.name), f.type === 'file' ? files[f.name] : null);
@@ -81,7 +81,7 @@ export default function SmartForm({ name, hidden = {}, title, intro, compact = f
       <form ref={formRef} name={name} method="POST" encType="multipart/form-data" noValidate onSubmit={onSubmit}>
         <input type="hidden" name="form-name" value={name} />
         {(def.hidden || []).map((h) => <input key={h} type="hidden" name={h} value={hidden[h] || ''} />)}
-        <p className="hp" aria-hidden="true"><label>Leave empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
+        <p className="hp" aria-hidden="true"><label>Leave empty <input name="_honey" tabIndex={-1} autoComplete="off" /></label></p>
         <div className="form-grid">
           {def.fields.map((f) => {
             const err = errors[f.name];
@@ -137,7 +137,8 @@ export default function SmartForm({ name, hidden = {}, title, intro, compact = f
         </div>
         {state === 'error' && (
           <div className="form-alert" role="alert">
-            Something went wrong sending the form. Please try again, or email us directly.
+            We couldn't send the form just now. Please try again in a minute, or email{' '}
+            <a href={`mailto:${recipientFor(name)}`}>{recipientFor(name)}</a> directly.
           </div>
         )}
       </form>

@@ -20,6 +20,16 @@ export const site = {
   tagline: 'IT & SAP staffing, vendor recruitment support and technical screening.',
 };
 
+// Where each website form is emailed. Change an address here to route a form elsewhere.
+export const formRecipients = {
+  employer: 'career@kolmagtech.com',
+  vendor: 'career@kolmagtech.com',
+  application: 'career@kolmagtech.com',
+  resume: 'career@kolmagtech.com',
+  training: 'career@kolmagtech.com',
+  contact: 'career@kolmagtech.com',
+};
+
 export const primaryNav = [
   { label: 'Staffing', to: '/staffing' },
   {

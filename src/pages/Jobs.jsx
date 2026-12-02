@@ -58,10 +58,10 @@ export default function Jobs() {
       <section className="section">
         <div className="container jobs-layout">
           <aside className="filters" aria-label="Filter jobs">
-            <h3>
+            <h2 className="filters-title">
               <span style={{ display: 'inline-flex', gap: '.4rem', alignItems: 'center' }}><Icon name="filter" width={16} height={16} /> Filters</span>
               {anyFilter && <button className="text-link" style={{ background: 'none', border: 0, cursor: 'pointer', fontSize: '.85rem' }} onClick={() => setParams({}, { replace: true })}>Clear</button>}
-            </h3>
+            </h2>
             <Filter label="Category" value={category} onChange={(v) => set('category', v)} options={categories} />
             <Filter label="Location" value={location} onChange={(v) => set('location', v)} options={locations.map((l) => ({ value: l, label: l }))} />
             <Filter label="Experience" value={exp} onChange={(v) => set('exp', v)} options={expBands.map((e) => ({ value: e.v, label: e.l }))} />

@@ -29,6 +29,41 @@ export default function Services() {
           </div>
         </div>
       </section>
+      <section className="section section-dark">
+        <div className="container">
+          <SectionHead eyebrow="How engagements work" title="From first call to handover" />
+          <ol className="process" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
+            {[
+              ['Discovery', 'A short call to understand the outcome you need, constraints and timelines.'],
+              ['Proposal', 'A written scope with deliverables, assumptions and a fixed or time-based estimate.'],
+              ['Delivery', 'Short iterations with demos, so you see progress and can change direction early.'],
+              ['Quality', 'Code review, testing and security checks before anything goes live.'],
+              ['Handover', 'Documentation, credentials and an optional support plan.'],
+            ].map(([t, s]) => <li key={t}><strong>{t}</strong><p>{s}</p></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container split">
+          <div>
+            <SectionHead eyebrow="Build or hire?" title="Need people rather than a project?">
+              If you would rather grow your own team, our staffing services source and screen developers, cloud engineers and security specialists for you.
+            </SectionHead>
+            <div className="btn-row"><Link to="/staffing" className="btn btn-secondary">Staffing services <Icon name="arrow" /></Link></div>
+          </div>
+          <div className="faq">
+            {[
+              ['What size of project do you take on?', 'Focused projects with a clear outcome — an application, an integration, a security review or a cloud setup — rather than open-ended outsourcing.'],
+              ['Do you sign an NDA?', 'Yes. We are happy to sign a mutual NDA before you share details of your systems or product.'],
+              ['Who owns the code?', 'You do. Ownership of deliverables transfers to you on payment, as written in the proposal.'],
+            ].map(([q, a], i) => (
+              <details key={q} open={i === 0}><summary>{q}<Icon name="down" /></summary><p>{a}</p></details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <CtaBand title="Have a project in mind?" text="Tell us the outcome you need; we will reply with an honest view of scope and fit." primary={{ to: '/contact', label: 'Contact us' }} secondary={null} />
     </>
   );

@@ -1,25 +1,27 @@
+import { lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
-import Staffing from './pages/Staffing.jsx';
-import SapExpertise from './pages/SapExpertise.jsx';
-import SapModule from './pages/SapModule.jsx';
-import ItExpertise from './pages/ItExpertise.jsx';
-import Employers from './pages/Employers.jsx';
-import Vendors from './pages/Vendors.jsx';
-import Jobs from './pages/Jobs.jsx';
-import JobDetail from './pages/JobDetail.jsx';
-import SubmitResume from './pages/SubmitResume.jsx';
-import Careers from './pages/Careers.jsx';
-import Services from './pages/Services.jsx';
-import ServiceDetail from './pages/ServiceDetail.jsx';
-import Training from './pages/Training.jsx';
-import About from './pages/About.jsx';
-import Insights from './pages/Insights.jsx';
-import Article from './pages/Article.jsx';
-import Contact from './pages/Contact.jsx';
-import { Privacy, Terms } from './pages/Legal.jsx';
-import NotFound from './pages/NotFound.jsx';
+const Staffing = lazy(() => import('./pages/Staffing.jsx'));
+const SapExpertise = lazy(() => import('./pages/SapExpertise.jsx'));
+const SapModule = lazy(() => import('./pages/SapModule.jsx'));
+const ItExpertise = lazy(() => import('./pages/ItExpertise.jsx'));
+const Employers = lazy(() => import('./pages/Employers.jsx'));
+const Vendors = lazy(() => import('./pages/Vendors.jsx'));
+const Jobs = lazy(() => import('./pages/Jobs.jsx'));
+const JobDetail = lazy(() => import('./pages/JobDetail.jsx'));
+const SubmitResume = lazy(() => import('./pages/SubmitResume.jsx'));
+const Careers = lazy(() => import('./pages/Careers.jsx'));
+const Services = lazy(() => import('./pages/Services.jsx'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail.jsx'));
+const Training = lazy(() => import('./pages/Training.jsx'));
+const About = lazy(() => import('./pages/About.jsx'));
+const Insights = lazy(() => import('./pages/Insights.jsx'));
+const Article = lazy(() => import('./pages/Article.jsx'));
+const Contact = lazy(() => import('./pages/Contact.jsx'));
+const Privacy = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.Privacy })));
+const Terms = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.Terms })));
+const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 export default function App() {
   return (

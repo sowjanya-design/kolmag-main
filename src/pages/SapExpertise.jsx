@@ -5,6 +5,7 @@ import { PageHero, SectionHead, CtaBand, Chips, Notice } from '../components/ui.
 import { sapGroups, sapModules } from '../data/expertise.js';
 import { openJobs } from '../data/jobs.js';
 import JobCard from '../components/JobCard.jsx';
+import SapExplorer from '../components/SapExplorer.jsx';
 
 const faq = [
   { q: 'Do you recruit both SAP technical and functional consultants?', a: 'Yes. We recruit technical roles (BTP, CAP, ABAP/RAP, Fiori, Integration Suite, Basis, Security) and functional consultants, starting with FICO, MM and SD and expanding to PP, EWM, QM, PM and TM.' },
@@ -13,7 +14,6 @@ const faq = [
 ];
 
 export default function SapExpertise() {
-  const launch = sapModules.filter((m) => m.phase === 'launch');
   const expansion = sapModules.filter((m) => m.phase === 'expansion');
   const jobs = openJobs().filter((j) => j.category === 'sap').slice(0, 4);
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
@@ -51,18 +51,9 @@ export default function SapExpertise() {
       <section className="section section-soft">
         <div className="container">
           <SectionHead eyebrow="Module hiring guides" title="Core modules and roles">
-            Each page lists the roles we recruit, the skills we look for and the questions our technical screen covers.
+            Pick a module to see the roles we recruit, the skills we look for and what our technical screen covers.
           </SectionHead>
-          <div className="grid grid-3">
-            {launch.map((m) => (
-              <Link to={`/expertise/sap/${m.slug}`} className="card reveal" key={m.slug}>
-                <span className="badge badge-cobalt">{m.code}</span>
-                <h3 className="mt-1">{m.name}</h3>
-                <p>{m.area}. {m.intro}</p>
-                <span className="text-link more">Hiring guide <Icon name="arrow" /></span>
-              </Link>
-            ))}
-          </div>
+          <SapExplorer />
           <h2 className="mt-3" style={{ fontSize: "1.2rem" }}>Expansion modules</h2>
           <div className="grid grid-4 mt-1">
             {expansion.map((m) => (
@@ -88,12 +79,14 @@ export default function SapExpertise() {
       <section className="section">
         <div className="container container-narrow">
           <SectionHead eyebrow="FAQ" title="SAP recruitment questions" />
-          {faq.map((f) => (
-            <details className="card mb-1" key={f.q}>
-              <summary style={{ cursor: 'pointer', fontFamily: 'var(--font-head)', fontWeight: 700, color: 'var(--ink)' }}>{f.q}</summary>
-              <p className="mt-1">{f.a}</p>
-            </details>
-          ))}
+          <div className="faq">
+            {faq.map((f, i) => (
+              <details key={f.q} open={i === 0}>
+                <summary>{f.q}<Icon name="down" /></summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
           <div className="mt-2">
             <Notice info><p>Kolmag recruits SAP professionals. We do not claim SAP partner status, official certification or SAP implementation delivery.</p></Notice>
           </div>

@@ -4,7 +4,7 @@ import Icon from '../components/Icon.jsx';
 import { PageHero, SectionHead, CtaBand, CheckList } from '../components/ui.jsx';
 import { findSapModule, sapModules } from '../data/expertise.js';
 import { openJobs } from '../data/jobs.js';
-import JobCard, { NoJobs } from '../components/JobCard.jsx';
+import JobCard, { OpenRolesPanel } from '../components/JobCard.jsx';
 import NotFound from './NotFound.jsx';
 
 export default function SapModule() {
@@ -25,7 +25,7 @@ export default function SapModule() {
       >
         <div className="btn-row">
           <Link to="/employers" className="btn btn-primary">Hire {m.name} talent <Icon name="arrow" /></Link>
-          <Link to="/submit-resume" className="btn btn-ghost-light">I am a {m.code} professional</Link>
+          <Link to="/submit-resume" className="btn btn-ghost-light">I work in {m.code}</Link>
         </div>
       </PageHero>
 
@@ -53,7 +53,7 @@ export default function SapModule() {
       <section className="section section-soft">
         <div className="container">
           <SectionHead eyebrow="Open roles" title={`${m.name} openings`} />
-          {jobs.length ? <div className="grid grid-2">{jobs.map((j) => <JobCard key={j.slug} job={j} />)}</div> : <NoJobs />}
+          {jobs.length ? <div className="grid grid-2">{jobs.map((j) => <JobCard key={j.slug} job={j} />)}</div> : <OpenRolesPanel label={m.name} />}
         </div>
       </section>
 
