@@ -3,15 +3,17 @@ import Seo from '../components/Seo.jsx';
 import Icon from '../components/Icon.jsx';
 import { PageHero, SectionHead, CtaBand, CheckList } from '../components/ui.jsx';
 import { findSapModule, sapModules } from '../data/expertise.js';
-import { openJobs } from '../data/jobs.js';
-import JobCard, { OpenRolesPanel } from '../components/JobCard.jsx';
+import { useOpenJobs } from '../lib/jobsApi.js';
+import { AreaJobs } from '../components/JobCard.jsx';
 import NotFound from './NotFound.jsx';
 
 export default function SapModule() {
   const { slug } = useParams();
   const m = findSapModule(slug);
+  const { jobs: live, loading } = useOpenJobs();
   if (!m) return <NotFound />;
-  const jobs = openJobs().filter((j) => j.category === 'sap' && j.skills.some((s) => s.toLowerCase().includes(m.code.toLowerCase().split('/')[0])));
+  const code = m.code.toLowerCase().split('/')[0];
+  const jobs = live.filter((j) => j.category === 'sap' && [j.title, ...j.skills].some((s) => s.toLowerCase().includes(code)));
   const related = sapModules.filter((x) => x.slug !== m.slug && x.phase === 'launch').slice(0, 3);
 
   return (
@@ -53,7 +55,7 @@ export default function SapModule() {
       <section className="section section-soft">
         <div className="container">
           <SectionHead eyebrow="Open roles" title={`${m.name} openings`} />
-          {jobs.length ? <div className="grid grid-2">{jobs.map((j) => <JobCard key={j.slug} job={j} />)}</div> : <OpenRolesPanel label={m.name} />}
+          <AreaJobs jobs={jobs} loading={loading} label={m.name} />
         </div>
       </section>
 

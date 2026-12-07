@@ -3,7 +3,7 @@ import Seo from '../components/Seo.jsx';
 import Icon from '../components/Icon.jsx';
 import { PageHero, SectionHead, CtaBand, Chips, Notice } from '../components/ui.jsx';
 import { sapGroups, sapModules } from '../data/expertise.js';
-import { openJobs } from '../data/jobs.js';
+import { useOpenJobs } from '../lib/jobsApi.js';
 import JobCard from '../components/JobCard.jsx';
 import SapExplorer from '../components/SapExplorer.jsx';
 
@@ -15,7 +15,8 @@ const faq = [
 
 export default function SapExpertise() {
   const expansion = sapModules.filter((m) => m.phase === 'expansion');
-  const jobs = openJobs().filter((j) => j.category === 'sap').slice(0, 4);
+  const { jobs: live } = useOpenJobs();
+  const jobs = live.filter((j) => j.category === 'sap').slice(0, 4);
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
   return (
@@ -72,6 +73,7 @@ export default function SapExpertise() {
           <div className="container">
             <SectionHead eyebrow="Open roles" title="Current SAP openings" />
             <div className="grid grid-2">{jobs.map((j) => <JobCard key={j.slug} job={j} />)}</div>
+            <div className="mt-2"><Link to="/jobs?category=sap" className="btn btn-secondary">All SAP jobs <Icon name="arrow" /></Link></div>
           </div>
         </section>
       )}

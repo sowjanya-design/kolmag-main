@@ -3,7 +3,6 @@
 import { sapModules, itCategories } from './expertise.js';
 import { techServices } from './services.js';
 import { articles } from './insights.js';
-import { jobs } from './jobs.js';
 
 const S = ' | Kolmag';
 
@@ -42,10 +41,6 @@ export function allRoutes() {
   }
   for (const a of articles) {
     routes.push({ path: `/insights/${a.slug}`, title: a.title + S, description: a.description, priority: 0.6, type: 'article' });
-  }
-  for (const j of jobs) {
-    if (j.status !== 'open') continue;
-    routes.push({ path: `/jobs/${j.slug}`, title: `${j.title} — ${j.location}${S}`, description: j.summary.slice(0, 155), priority: 0.7, type: 'job' });
   }
   return routes;
 }

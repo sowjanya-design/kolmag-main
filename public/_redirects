@@ -21,5 +21,12 @@
 # Canonical host
 https://www.kolmagtech.com/*  https://kolmagtech.com/:splat  301!
 
+# Job pages created from the admin panel (rendered in the browser from /api/jobs)
+/jobs/*                     /jobs/index.html           200
+
+# Admin panel (client-side app, noindex)
+/admin                      /index.html                200
+/admin/*                    /index.html                200
+
 # Client-side routes without a prerendered page (e.g. unknown URLs) → app shell with 404 status
 /*                          /404.html                  404

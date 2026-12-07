@@ -3,13 +3,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import Seo from '../components/Seo.jsx';
 import Icon from '../components/Icon.jsx';
 import { categoryIcon } from '../lib/format.js';
-import JobCard, { NoJobs } from '../components/JobCard.jsx';
+import JobCard, { NoJobs, JobCardSkeleton } from '../components/JobCard.jsx';
 import { SectionHead, CtaBand, CheckList, Chips } from '../components/ui.jsx';
 import { staffingModels, operatingModel, screeningScorecard } from '../data/staffing.js';
 import { sapGroups, itCategories } from '../data/expertise.js';
 import { techServices } from '../data/services.js';
 import { articles } from '../data/insights.js';
-import { openJobs } from '../data/jobs.js';
+import { useOpenJobs } from '../lib/jobsApi.js';
 import { site } from '../data/site.js';
 import HeroVisual from '../components/HeroVisual.jsx';
 
@@ -41,7 +41,8 @@ const orgLd = {
 export default function Home() {
   const navigate = useNavigate();
   const [q, setQ] = useState('');
-  const featured = openJobs().slice(0, 4);
+  const { jobs: liveJobs, loading: jobsLoading } = useOpenJobs();
+  const featured = liveJobs.slice(0, 4);
 
   return (
     <>
@@ -189,8 +190,13 @@ export default function Home() {
               <button className="btn btn-primary" type="submit">Search</button>
             </form>
           </div>
-          {featured.length ? (
-            <div className="grid grid-2">{featured.map((j) => <JobCard key={j.slug} job={j} />)}</div>
+          {jobsLoading && !featured.length ? (
+            <div className="grid grid-2"><JobCardSkeleton /><JobCardSkeleton /></div>
+          ) : featured.length ? (
+            <>
+              <div className="grid grid-2">{featured.map((j) => <JobCard key={j.slug} job={j} />)}</div>
+              {liveJobs.length > featured.length && <div className="mt-2"><Link to="/jobs" className="btn btn-secondary">View all {liveJobs.length} jobs <Icon name="arrow" /></Link></div>}
+            </>
           ) : (
             <NoJobs />
           )}

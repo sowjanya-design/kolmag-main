@@ -4,15 +4,16 @@ import Icon from '../components/Icon.jsx';
 import { categoryIcon } from '../lib/format.js';
 import { PageHero, SectionHead, CtaBand, CheckList, Chips } from '../components/ui.jsx';
 import { findItCategory, itCategories } from '../data/expertise.js';
-import { openJobs } from '../data/jobs.js';
-import JobCard, { OpenRolesPanel } from '../components/JobCard.jsx';
+import { useOpenJobs } from '../lib/jobsApi.js';
+import { AreaJobs } from '../components/JobCard.jsx';
 import NotFound from './NotFound.jsx';
 
 export default function ItExpertise() {
   const { slug } = useParams();
   const c = findItCategory(slug);
+  const { jobs: live, loading } = useOpenJobs();
   if (!c) return <NotFound />;
-  const jobs = openJobs().filter((j) => j.category === c.slug);
+  const jobs = live.filter((j) => j.category === c.slug);
   const others = itCategories.filter((x) => x.slug !== c.slug);
 
   return (
@@ -47,7 +48,7 @@ export default function ItExpertise() {
       <section className="section section-soft">
         <div className="container">
           <SectionHead eyebrow="Open roles" title={`${c.title} openings`} />
-          {jobs.length ? <div className="grid grid-2">{jobs.map((j) => <JobCard key={j.slug} job={j} />)}</div> : <OpenRolesPanel label={c.title} />}
+          <AreaJobs jobs={jobs} loading={loading} label={c.title} />
         </div>
       </section>
 

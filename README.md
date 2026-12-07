@@ -19,7 +19,7 @@ npm run lint
 | Navigation | `src/data/site.js` → `primaryNav` |
 | Staffing models, process, scorecard | `src/data/staffing.js` |
 | SAP modules & IT categories (each gets its own page) | `src/data/expertise.js` |
-| **Job openings** | `src/data/jobs.js` (template: `jobs.example.js`) |
+| **Job openings** | Managed in the admin panel at `/admin` (stored in MongoDB) |
 | Articles | `src/data/insights.js` |
 | Training tracks | `src/data/training.js` |
 | Technology services | `src/data/services.js` |
@@ -27,11 +27,51 @@ npm run lint
 | Form fields | `src/data/forms.js` |
 | Styles | `src/styles/global.css` |
 
-### Publishing a job
-1. Copy the object from `src/data/jobs.example.js` into the `jobs` array in `src/data/jobs.js`.
-2. Fill every field from the **vendor-approved** JD. Use `Confidential client` unless the client approved its name.
-3. Deploy. The job gets its own page `/jobs/<slug>`, JobPosting structured data, a sitemap entry and an apply form.
-4. To close: set `status: 'closed'` — applications stop and the structured data is removed.
+## Admin panel — job openings
+Go to **`/admin`** (e.g. `https://kolmagtech.com/admin`) and sign in.
+
+| Action | What happens |
+|---|---|
+| **New opening → Save draft** | Saved privately; only admins see it. Only a title is needed. |
+| **Publish** | Appears on `/jobs` immediately with its own page, Google *JobPosting* data and an apply form (emails career@). Needs category, location, work mode, job type, experience, a skill, a 40+ character summary, a responsibility and a qualification. |
+| **Edit a live opening** | Changes go live on save. Its URL never changes once published. |
+| **Archive** | Removed from the jobs board; its page stays online marked **Closed** (no apply form, not indexed). |
+| **Restore** | Archived → draft, ready to edit and republish. |
+| **Duplicate** | Copies an opening as a new draft with a new requirement ID. |
+| **Delete** | Permanent (asks for confirmation). Prefer Archive to keep a record. |
+| **Closing date** | After "Applications close", the opening leaves the board automatically and shows as *Expired* in the dashboard. |
+
+*Internal notes* are never shown publicly. Requirement IDs must be unique (blank = auto, e.g. `KR-1004`).
+
+### Deploying the backend (Netlify, one-time)
+1. **MongoDB Atlas** (free M0 tier is enough): create a cluster (region Mumbai `ap-south-1`), a database user with read/write on `kolmag`, and allow network access from `0.0.0.0/0` (Netlify Functions have no fixed IP). Copy the connection string (Connect → Drivers). Collections and indexes are created automatically on first use.
+2. Deploy this repo to Netlify (build `npm run build`, publish `dist`, functions in `netlify/functions`; all set in `netlify.toml`).
+3. In **Site configuration → Environment variables**, add:
+   - `MONGODB_URI`: the Atlas connection string.
+   - `MONGODB_DB` (optional): defaults to `kolmag`.
+   - `ADMIN_PASSWORD`: a long, unique password (the admin is disabled until this is set).
+   - `ADMIN_SESSION_SECRET`: any random string of 32+ characters (e.g. from a password generator).
+   - `ADMIN_USERNAME` (optional): defaults to `admin`.
+4. Redeploy, open `/api/health` (expect `"ok": true`), then sign in at `/admin`.
+
+Security: sessions are signed, HttpOnly, SameSite=Strict cookies that last 12 hours. 5 wrong passwords lock that IP out for 15 minutes. Every change requires a valid session plus a same-origin admin header. Changing `ADMIN_PASSWORD` or `ADMIN_SESSION_SECRET` signs everyone out.
+
+### Running locally
+`npm run dev` runs the same backend code. With `MONGODB_URI` set it uses MongoDB; otherwise it uses a local JSON-file store in `./.data` that applies the same unique-ID rules. The local admin password is `kolmag-local-admin` unless you set `ADMIN_PASSWORD`.
+
+### API
+| | |
+|---|---|
+| `GET /api/jobs` | Live openings (public) |
+| `GET /api/jobs/:slug` | One opening, open or closed (public; drafts 404) |
+| `POST /api/admin/login` · `logout` · `GET me` | Session |
+| `GET/POST /api/admin/jobs` · `GET/PUT/DELETE /api/admin/jobs/:id` · `POST …/:id/{publish,archive,unarchive,duplicate}` | Admin |
+| `GET /api/health` | Deploy check: database reachable, admin configured (no secrets) |
+| `GET /sitemap-jobs.xml` | Live sitemap of open job pages (listed in robots.txt) |
+
+## Tests
+- `npm test` runs 21 backend tests on the file store; `TEST_MONGODB_URI="mongodb+srv://…" npm test` runs the same 21 against MongoDB (uses a temporary database and drops it). Covered: auth, lockout, tampered or expired sessions, cross-site blocking, validation, the full lifecycle, public visibility, expiry, duplicate IDs, and input sanitising.
+- Browser tests (Python Playwright): `tests/e2e/admin_and_portal.py` (43 admin + portal steps) and `tests/e2e/full_qa.py` (58 checks: every page at 3 widths, every link and button, every form, every jobs-board control).
 
 ## Forms → email
 Six forms (employer, vendor, job application, resume, training, general contact) with validation, file type/size checks (PDF/Word ≤ 5 MB), consent checkboxes and a honeypot.
@@ -54,11 +94,11 @@ Every submission is **emailed to `career@kolmagtech.com`** through [FormSubmit](
 - [ ] Have a recruiter / SAP practitioner review each article and set `reviewedBy`.
 - [ ] Legal review of `/privacy` and `/terms` (incl. DPDP Act 2023).
 - [ ] Confirm which staffing models are offered (contract/C2H and volume hiring are marked "By agreement").
-- [ ] Add genuine, approved jobs (the site currently shows an honest "no open roles" state).
+- [ ] Set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` in Netlify, sign in at /admin, and publish the first genuine openings.
 - [ ] Activate FormSubmit for career@kolmagtech.com (submit one test form after launch, click the email link).
 - [ ] Connect GA4, Search Console and Bing Webmaster Tools; submit the sitemap. Don't send form data to analytics.
 - [ ] Inventory existing backlinks and confirm the redirect map in `public/_redirects`.
 - [ ] Confirm the logo usage and the generated `og-image.png`.
 
 ## Not in this phase
-From the strategy's Phase 2/3: ATS/recruiter portal, multi-company access, screening and submission tracking, commercial dashboards, AI matching. The strategy suggests Next.js for the public site. This build gets most of the SEO benefit by pre-rendering metadata, so a framework migration can wait until the ATS is built.
+From the strategy's Phase 2/3: full ATS (candidate pipeline, submission tracking), multi-company access, screening and submission tracking, commercial dashboards, AI matching. The strategy suggests Next.js for the public site. This build gets most of the SEO benefit by pre-rendering metadata, so a framework migration can wait until the ATS is built.

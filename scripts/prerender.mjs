@@ -9,8 +9,6 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { allRoutes } from '../src/data/routes.js';
 import { site } from '../src/data/site.js';
-import { jobs, isOpen } from '../src/data/jobs.js';
-import { jobPostingLd } from '../src/lib/jobLd.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -37,10 +35,6 @@ function head({ path, title, description, type, noindex }) {
   ];
   if (noindex) tags.push('<meta data-pre name="robots" content="noindex, nofollow" />');
   if (path === '/') tags.push(ld(orgLd));
-  if (type === 'job') {
-    const job = jobs.find((j) => `/jobs/${j.slug}` === path);
-    if (job && isOpen(job)) tags.push(ld(jobPostingLd(job)));
-  }
   return tags.join('\n    ');
 }
 
@@ -65,6 +59,6 @@ ${routes.map((r) => `  <url><loc>${site.url}${r.path === '/' ? '/' : r.path}</lo
 </urlset>
 `;
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
-writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /portal\n\nSitemap: ${site.url}/sitemap.xml\n`);
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /portal\n\nSitemap: ${site.url}/sitemap.xml\nSitemap: ${site.url}/sitemap-jobs.xml\n`);
 
 console.log(`prerender: ${routes.length} routes, sitemap.xml, robots.txt, 404.html, forms → FormSubmit`);
