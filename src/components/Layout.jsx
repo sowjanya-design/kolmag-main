@@ -8,7 +8,7 @@ const YEAR = new Date().getFullYear();
 function Brand({ white = false }) {
   return (
     <Link to="/" className="brand" aria-label="KOLMAG Cyber Technologies — home">
-      <img src={white ? '/assets/mark-white.png' : '/assets/mark.png'} alt="" width="30" height="38" />
+      <img src={`${import.meta.env.BASE_URL}assets/${white ? 'mark-white.png' : 'mark.png'}`} alt="" width="30" height="38" />
       <span className="brand-name">KOLMAG<small>CYBER TECHNOLOGIES</small></span>
     </Link>
   );

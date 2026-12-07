@@ -54,7 +54,7 @@ function Login({ onIn, configError }) {
     <main className="adm-login">
       <div className="adm-login-art" aria-hidden="true">
         <div className="adm-login-copy">
-          <img src="/assets/mark-white.png" alt="" width="44" height="56" />
+          <img src={`${import.meta.env.BASE_URL}assets/mark-white.png`} alt="" width="44" height="56" />
           <h2>Kolmag Admin</h2>
           <p>Publish genuine, approved openings. Archive them when they close. Everything you publish appears on the public jobs board instantly.</p>
           <ul>
@@ -101,7 +101,7 @@ function Shell({ user, onOut }) {
   return (
     <div className="adm">
       <header className="adm-top">
-        <Link to="/admin" className="adm-brand"><img src="/assets/mark-white.png" alt="" width="26" height="33" /><span>KOLMAG <em>Admin</em></span></Link>
+        <Link to="/admin" className="adm-brand"><img src={`${import.meta.env.BASE_URL}assets/mark-white.png`} alt="" width="26" height="33" /><span>KOLMAG <em>Admin</em></span></Link>
         <nav className="adm-nav" aria-label="Admin">
           <NavLink to="/admin" end>Openings</NavLink>
           <NavLink to="/admin/jobs/new">New opening</NavLink>
